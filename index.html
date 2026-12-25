@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>سَكينة | حجاب وإكسسوارات</title>
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;700&family=Tajawal:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#faf7f2;--beige:#eadfd0;--brown:#4a352b;--rose:#b9857a;--line:#e3d8ca}
+*{box-sizing:border-box;margin:0}body{background:var(--bg);color:var(--brown);font:400 16px/1.7 Tajawal,sans-serif}
+h1,h2,h3,.logo{font-family:'El Messiri',serif;line-height:1.35}a{color:inherit;text-decoration:none}
+header{position:sticky;top:0;z-index:5;background:#faf7f2ee;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 18px;padding:10px 4%;align-items:center}
+.logo{font-size:1.8rem;font-weight:700;margin-inline-end:auto}nav{display:flex;gap:16px;overflow-x:auto;white-space:nowrap;max-width:100%}
+main{max-width:1180px;margin:auto;padding:24px 4%;min-height:70vh;animation:in .45s ease}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center;background:var(--beige);border-radius:24px;padding:6%}
+.hero h1{font-size:clamp(2rem,5vw,3.6rem)}.hero svg{max-height:460px}
+.btn{display:inline-block;border:1px solid var(--brown);background:var(--brown);color:#fff;padding:9px 24px;border-radius:30px;font:inherit;cursor:pointer;transition:.25s}
+.btn:hover{background:var(--rose);border-color:var(--rose)}.alt{background:none;color:var(--brown)}
+h2{margin:40px 0 16px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:20px}
+.card{position:relative}.pic{display:block;width:100%;border-radius:999px 999px 14px 14px;overflow:hidden;background:var(--beige)}
+.pic>*{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;transition:transform .6s}.pic:hover>*{transform:scale(1.05)}
+.heart{position:absolute;bottom:80px;inset-inline-end:10px;border:0;background:#fff;border-radius:50%;width:38px;height:38px;font-size:20px;color:var(--rose);cursor:pointer}
+del{opacity:.5;margin-inline-start:8px}
+input,select,textarea{font:inherit;color:inherit;background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 12px;max-width:100%}
+.filters,.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}
+.sw{width:32px;height:32px;border-radius:50%;border:3px solid #fff;outline:1px solid var(--line);cursor:pointer}
+.on{outline:2px solid var(--brown)}.form{display:grid;gap:10px}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid var(--line);padding:8px;text-align:start}td input{width:90px}
+footer{background:var(--brown);color:var(--beige);text-align:center;padding:28px}
+#toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,150px);background:var(--brown);color:#fff;padding:10px 24px;border-radius:30px;transition:.35s;z-index:9}
+#toast.show{transform:translate(-50%,0)}
+@media(max-width:700px){.hero,.two{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr;gap:12px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><a class="logo" href="#home">سَكينة</a>
+<input id="q" type="search" placeholder="ابحثي عن منتج" aria-label="بحث">
+<a href="#fav">♡ <b id="fn"></b></a><a href="#cart">السلة <b id="cn"></b></a>
+<nav id="nav"></nav></header>
+<main id="app"></main>
+<footer><h3>سَكينة</h3>أناقة محتشمة لكل يوم<br><a href="#admin">إدارة المتجر</a></footer>
+<div id="toast" role="status"></div>
+<script>
+const CATS={scarf:'سكارفات',hijab:'طرح',shawl:'شالات',bandana:'بندانات',esdal:'إسدالات'};
+const C={'بيج':'#cdb59a','أوف وايت':'#e9e2d5','بني':'#76533f','وردي ترابي':'#bd877d','زيتوني':'#83826a','أسود':'#33302e'};
+const P=(id,name,cat,price,old,mat,colors,sizes,tag)=>({id,name,cat,price,old,mat,colors:colors.split(','),sizes:sizes.split(','),tag,stock:12,img:'',desc:'خامة '+mat+' ناعمة ومريحة، بلمسة راقية تناسب إطلالتك اليومية والمناسبات.'});
+const seed=[
+P(1,'سكارف حرير ليلى','scarf',320,0,'حرير','وردي ترابي,بيج,بني','90×90 سم','new'),
+P(2,'طرحة شيفون ندى','hijab',180,220,'شيفون','بيج,أسود,وردي ترابي','180×70 سم,200×75 سم','best'),
+P(3,'طرحة مودال يومية','hijab',210,0,'مودال','أوف وايت,بني,زيتوني','180×80 سم','best'),
+P(4,'شال كشمير دفء','shawl',480,590,'كشمير','بني,بيج','200×90 سم','new'),
+P(5,'بندانة قطن','bandana',80,0,'قطن','أوف وايت,أسود,بني','مقاس حر','best'),
+P(6,'إسدال سكينة','esdal',650,780,'كريب','بيج,زيتوني,أسود','M,L,XL','new'),
+P(7,'سكارف ساتان ورد','scarf',260,0,'ساتان','أوف وايت,وردي ترابي','70×70 سم','new'),
+P(8,'إسدال قطن مريح','esdal',590,0,'قطن','وردي ترابي,بني','M,L,XL','best')];
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch{return d}};
+let db=load('p',seed),cart=load('c',[]),fav=load('f',[]),orders=load('o',[]),F={type:'',color:'',mat:'',max:''},sel={};
+const save=()=>{try{for(const[k,v]of Object.entries({p:db,c:cart,f:fav,o:orders}))localStorage.setItem(k,JSON.stringify(v))}catch{toast('تعذّر حفظ البيانات')}};
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),money=n=>n.toLocaleString('ar-EG')+' ج.م',get=id=>db.find(p=>p.id==id);
+function toast(t){const e=$('#toast');e.textContent=t;e.className='show';clearTimeout(e.t);e.t=setTimeout(()=>e.className='',2000)}
+// صور تجريبية مرسومة، استبدليها برابط صورة من لوحة الإدارة
+function art(p,color){if(p.img)return`<img src="${esc(p.img)}" alt="${esc(p.name)}">`;
+const c=C[color||p.colors[0]],body={
+esdal:'M200 70C130 70 130 170 135 200L60 470H340L265 200C270 170 270 70 200 70Z',
+hijab:'M200 70C110 70 130 210 90 420Q200 480 290 390C330 330 270 250 275 180C280 100 250 70 200 70Z',
+shawl:'M40 130Q200 220 360 130L300 420Q200 350 110 440Z',
+scarf:'M200 80L370 250L200 430L30 250Z',
+bandana:'M40 160Q200 230 360 160L200 390Z'}[p.cat];
+return`<svg viewBox="0 0 400 500" role="img" aria-label="${esc(p.name)}"><rect width="400" height="500" fill="#eee6da"/><path d="${body}" fill="${c}"/><path d="M200 100Q150 250 180 380M225 120Q280 250 240 350" stroke="#fff" stroke-opacity=".35" stroke-width="9" fill="none"/>${p.cat=='hijab'||p.cat=='esdal'?'<ellipse cx="200" cy="145" rx="37" ry="47" fill="#e6c3a8"/>':''}</svg>`}
+const price=p=>money(p.price)+(p.old>p.price?`<del>${money(p.old)}</del>`:'');
+const card=p=>`<article class="card"><a class="pic" href="#p/${p.id}">${art(p)}</a><button class="heart" data-fav="${p.id}" aria-label="المفضلة">${fav.includes(p.id)?'♥':'♡'}</button><h3>${esc(p.name)}</h3><div>${price(p)}</div><small>${p.stock?esc(p.mat):'نفدت الكمية'}</small></article>`;
+const grid=a=>a.length?`<div class="grid">${a.map(card).join('')}</div>`:'<p>لا توجد منتجات هنا بعد. <a href="#shop"><u>تصفحي المتجر</u></a></p>';
+const opts=(a,v,all)=>`<option value="">${all}</option>`+a.map(([k,t])=>`<option value="${esc(k)}" ${k==v?'selected':''}>${esc(t)}</option>`).join('');
+const total=()=>cart.reduce((s,i)=>s+get(i.id).price*i.n,0),ship=()=>total()>=1000?0:60;
+const sum=()=>`<p>المنتجات: ${money(total())}<br>الشحن: ${ship()?money(ship()):'مجاني'}</p><h3>الإجمالي: ${money(total()+ship())}</h3>`;
+const views={
+home:()=>`<section class="hero"><div><h1>احتشامٌ يليق برقّتك</h1><p>طرح وسكارفات وإسدالات بخامات مختارة وألوان هادئة.</p><p class="row"><a class="btn" href="#shop">تسوقي الآن</a><a class="btn alt" href="#offers">العروض</a></p></div><div class="pic">${art(db.find(p=>p.cat=='hijab')||seed[1],'وردي ترابي')}</div></section>
+<h2>تسوقي حسب النوع</h2><div class="row">${Object.entries(CATS).map(([k,v])=>`<a class="btn alt" href="#shop/${k}">${v}</a>`).join('')}</div>
+<h2>وصل حديثًا</h2>${grid(db.filter(p=>p.tag=='new').slice(0,4))}<h2>الأكثر مبيعًا</h2>${grid(db.filter(p=>p.tag=='best').slice(0,4))}<h2>عروض خاصة</h2>${grid(db.filter(p=>p.old>p.price))}`,
+new:()=>'<h1>وصل حديثًا</h1>'+grid(db.filter(p=>p.tag=='new')),
+best:()=>'<h1>الأكثر مبيعًا</h1>'+grid(db.filter(p=>p.tag=='best')),
+offers:()=>'<h1>عروض خاصة</h1>'+grid(db.filter(p=>p.old>p.price)),
+fav:()=>'<h1>المفضلة</h1>'+grid(db.filter(p=>fav.includes(p.id))),
+shop:cat=>{if(cat!==undefined)F.type=cat;const q=$('#q').value.trim();
+return`<h1>${CATS[F.type]||'المتجر'}</h1><div class="filters"><select data-f="type">${opts(Object.entries(CATS),F.type,'كل الأنواع')}</select><select data-f="color">${opts(Object.keys(C).map(x=>[x,x]),F.color,'كل الألوان')}</select><select data-f="mat">${opts([...new Set(db.map(p=>p.mat))].map(x=>[x,x]),F.mat,'كل الخامات')}</select><select data-f="max">${opts([[200,'حتى ٢٠٠'],[400,'حتى ٤٠٠'],[700,'حتى ٧٠٠']],F.max,'كل الأسعار')}</select></div>`+grid(db.filter(p=>(!F.type||p.cat==F.type)&&(!F.color||p.colors.includes(F.color))&&(!F.mat||p.mat==F.mat)&&(!F.max||p.price<=F.max)&&(p.name+CATS[p.cat]+p.mat).includes(q)))},
+p:id=>{const p=get(id);if(!p)return grid([]);if(sel.id!=p.id)sel={id:p.id,color:p.colors[0],size:p.sizes[0]};
+return`<div class="two"><div class="pic">${art(p,sel.color)}</div><div><h1>${esc(p.name)}</h1><h3>${price(p)}</h3><p>${esc(p.desc)}</p><p>الخامة: ${esc(p.mat)}</p>
+<p>اللون: ${sel.color}</p><div class="row">${p.colors.map(c=>`<button class="sw ${c==sel.color?'on':''}" style="background:${C[c]}" data-color="${c}" aria-label="${c}"></button>`).join('')}</div>
+<p>المقاس</p><div class="row">${p.sizes.map(s=>`<button class="btn ${s==sel.size?'':'alt'}" data-size="${esc(s)}">${esc(s)}</button>`).join('')}</div>
+<button class="btn" data-add ${p.stock?'':'disabled'}>${p.stock?'أضيفي إلى السلة':'نفدت الكمية'}</button></div></div><h2>قد يعجبك أيضًا</h2>${grid(db.filter(x=>x.id!=p.id&&x.cat==p.cat))}`},
+cart:()=>cart.length?`<h1>سلة التسوق</h1>${cart.map((i,x)=>{const p=get(i.id);return`<div class="row"><b>${esc(p.name)}</b><span>${i.color}، ${esc(i.size)}</span><button class="btn alt" data-qty="${x},-1">−</button>${i.n}<button class="btn alt" data-qty="${x},1">+</button><span>${money(p.price*i.n)}</span><button class="btn alt" data-del="${x}">حذف</button></div>`}).join('')}${sum()}<a class="btn" href="#checkout">إتمام الطلب</a>`:'<h1>سلتك فارغة</h1>'+grid([]),
+checkout:()=>cart.length?`<h1>إتمام الطلب</h1><div class="two"><form id="order" class="form"><input name="name" required placeholder="الاسم بالكامل"><input name="phone" required type="tel" pattern="01[0125][0-9]{8}" placeholder="رقم الموبايل (01xxxxxxxxx)"><input name="city" required placeholder="المحافظة"><textarea name="address" required placeholder="العنوان بالتفصيل"></textarea><textarea name="note" placeholder="ملاحظات (اختياري)"></textarea><p>الدفع نقدًا عند الاستلام</p><button class="btn">تأكيد الطلب</button></form><div>${sum()}</div></div>`:views.cart(),
+done:n=>`<h1>تم استلام طلبك</h1><p>رقم الطلب: ${esc(n)}</p><a class="btn" href="#shop">متابعة التسوق</a>`,
+about:()=>'<h1>من نحن</h1><p>سَكينة براند للأزياء المحتشمة، نختار خاماتنا بعناية ونصمم قطعًا هادئة تجمع الراحة والأناقة.</p>',
+contact:()=>'<h1>تواصلي معنا</h1><form id="contact" class="form"><input required placeholder="الاسم"><input required type="email" placeholder="البريد الإلكتروني"><textarea required placeholder="رسالتك"></textarea><button class="btn">إرسال الرسالة</button></form>',
+admin:()=>`<h1>إدارة المتجر</h1><p>نسخة تجريبية: البيانات محفوظة على هذا المتصفح فقط.</p><h2>المنتجات</h2><div class="scroll"><table><tr><th>الاسم<th>السعر<th>قبل الخصم<th>المخزون<th>رابط الصورة<th></tr>${db.map(p=>`<tr><td>${esc(p.name)}${['price','old','stock','img'].map(k=>`<td><input data-edit="${p.id},${k}" value="${esc(p[k])}" ${k=='img'?'':'type="number" min="0"'}>`).join('')}<td><button class="btn alt" data-remove="${p.id}">حذف</button>`).join('')}</table></div>
+<h2>إضافة منتج</h2><form id="add" class="row"><input name="name" required placeholder="اسم المنتج"><select name="cat">${Object.entries(CATS).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select><input name="price" type="number" min="1" required placeholder="السعر"><input name="mat" required placeholder="الخامة"><select name="color">${Object.keys(C).map(c=>`<option>${c}</option>`).join('')}</select><input name="size" required placeholder="المقاسات: M,L"><button class="btn">إضافة المنتج</button></form>
+<h2>الطلبات</h2>${orders.map((o,x)=>`<p class="row"><b>${o.id}</b> ${esc(o.name)}، ${esc(o.phone)}، ${esc(o.city)}، ${esc(o.address)} ${esc(o.note)}<br>${esc(o.items)}، ${money(o.total)}<select data-status="${x}">${['جديد','قيد التجهيز','تم الشحن','تم التسليم'].map(s=>`<option ${s==o.status?'selected':''}>${s}</option>`).join('')}</select></p>`).join('')||'<p>لا توجد طلبات بعد.</p>'}`};
+$('#nav').innerHTML=[['home','الرئيسية'],['shop','المتجر'],...Object.entries(CATS).map(([k,v])=>['shop/'+k,v]),['new','وصل حديثًا'],['best','الأكثر مبيعًا'],['offers','العروض'],['about','من نحن'],['contact','تواصلي معنا']].map(([h,t])=>`<a href="#${h}">${t}</a>`).join('');
+function render(){cart=cart.filter(i=>get(i.id));const[v,a]=(location.hash.slice(1)||'home').split('/');
+$('#app').innerHTML=(views[v]||views.home)(v=='shop'?a||'':a);$('#cn').textContent=cart.reduce((s,i)=>s+i.n,0);$('#fn').textContent=fav.length}
+// يبقى نوع الفلتر محفوظًا عند إعادة الرسم من داخل المتجر
+const redraw=()=>{const h=location.hash;if(h.startsWith('#shop'))$('#app').innerHTML=views.shop();else render()};
+const inCart=id=>cart.filter(i=>i.id==id).reduce((s,i)=>s+i.n,0);
+addEventListener('hashchange',()=>{$('#app').style.animation='none';$('#app').offsetWidth;$('#app').style.animation='';render();scrollTo(0,0)});
+$('#q').oninput=()=>{if(!location.hash.startsWith('#shop'))location.hash='shop';else redraw()};
+document.onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+if(d.fav){const id=+d.fav;fav=fav.includes(id)?fav.filter(x=>x!=id):[...fav,id]}
+else if(d.color)sel.color=d.color;else if(d.size)sel.size=d.size;
+else if('add'in d){const p=get(sel.id);if(inCart(p.id)>=p.stock)return toast('لا توجد كمية إضافية في المخزون');const i=cart.find(i=>i.id==p.id&&i.color==sel.color&&i.size==sel.size);i?i.n++:cart.push({...sel,n:1});toast('أضيف المنتج إلى السلة')}
+else if(d.qty){const[x,n]=d.qty.split(',').map(Number),i=cart[x];if(n>0&&inCart(i.id)>=get(i.id).stock)return toast('لا توجد كمية إضافية');i.n=Math.max(1,i.n+n)}
+else if(d.del)cart.splice(+d.del,1);
+else if(d.remove){db=db.filter(p=>p.id!=d.remove);cart=cart.filter(i=>i.id!=d.remove)}
+else return;save();redraw()};
+document.onchange=e=>{const t=e.target,d=t.dataset;
+if(d.f){F[d.f]=t.value;if(d.f=='type')history.replaceState(null,'','#shop/'+t.value)}
+else if(d.edit){const[id,k]=d.edit.split(',');get(id)[k]=k=='img'?t.value:Math.max(0,+t.value);save();toast('تم الحفظ')}
+else if(d.status){orders[d.status].status=t.value;save()}else return;redraw()};
+document.onsubmit=e=>{e.preventDefault();const f=e.target,o=Object.fromEntries(new FormData(f));
+if(f.id=='contact'){f.reset();return toast('نموذج تجريبي: لم تُرسل الرسالة')}
+if(f.id=='add'){db.push({...P(Date.now(),o.name,o.cat,+o.price,0,o.mat,o.color,o.size.replace(/،/g,','),'new')});save();render();return toast('تمت إضافة المنتج')}
+if(cart.some(i=>inCart(i.id)>get(i.id).stock))return toast('الكمية المطلوبة غير متوفرة');
+const id='SK-'+Date.now().toString().slice(-6);
+orders.unshift({...o,id,status:'جديد',total:total()+ship(),items:cart.map(i=>`${get(i.id).name} (${i.color}، ${i.size}) ×${i.n}`).join(' + ')});
+cart.forEach(i=>get(i.id).stock-=i.n);cart=[];save();location.hash='done/'+id};
+render();
+</script>
+</body>
+</html>
